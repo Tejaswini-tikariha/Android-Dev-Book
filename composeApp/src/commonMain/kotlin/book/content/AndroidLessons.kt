@@ -624,6 +624,6 @@ class MainActivity : AppCompatActivity()
 supportFragmentManager.beginTransaction().replace(R.id.container, LessonFragment()).commit()
             """,
         )
-        note("Coverage", "The Android SDK is large. These definitions are the ones that let you read a typical app and write a first Compose screen with storage and navigation.")
+        note("Coverage", "This page is a short index. The Android reference chapters that follow are a selected catalog of activities, Views, Compose, storage, networking, background work, and tests, including older APIs. They are not a complete listing of the SDK.")
     },
 )

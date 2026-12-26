@@ -1047,6 +1047,6 @@ String shown = title.orElse("untitled");
 String text = Files.readString(Path.of("notes.txt"));
             """,
         )
-        note("Coverage", "The standard library is far larger than this page. The lessons before this catalog teach the types these calls belong to, so an unfamiliar method can be read from its signature.")
+        note("Coverage", "This page is a short index. The Java reference chapters that follow are a selected catalog of text, collections, files, time, streams, and concurrency APIs, including older forms. They are not a complete listing of the JDK.")
     },
 )

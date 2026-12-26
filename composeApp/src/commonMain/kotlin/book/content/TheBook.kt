@@ -11,8 +11,11 @@ val TheBook: Book = Book(
     chapters = listOf(
         Chapter("path", "The path", Track.Path, pathLessons()),
         Chapter("java", "Java", Track.Java, javaLessons()),
+        Chapter("java-reference", "Java reference", Track.Java, javaReferenceLessons()),
         Chapter("kotlin", "Kotlin", Track.Kotlin, kotlinLessons()),
+        Chapter("kotlin-reference", "Kotlin reference", Track.Kotlin, kotlinReferenceLessons()),
         Chapter("android", "Android", Track.Android, androidLessons()),
+        Chapter("android-reference", "Android reference", Track.Android, androidReferenceLessons()),
         Chapter("di", "Dependency injection", Track.Di, practiceLessons().filter { it.track == Track.Di }),
         Chapter("architecture", "Architectures", Track.Architecture, practiceLessons().filter { it.track == Track.Architecture }),
     ),

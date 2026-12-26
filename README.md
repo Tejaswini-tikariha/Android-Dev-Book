@@ -58,7 +58,7 @@ Progress on desktop is stored in `~/.java-kotlin-android-book.properties`. Progr
 
 ## Scope of the catalogs
 
-The Java, Kotlin, and Android catalogs define the constructs and APIs the lessons rely on. They are a teaching catalog, not a complete listing of the JDK, the Kotlin standard library, or the Android SDK.
+The Java, Kotlin, and Android reference chapters are selected catalogs of APIs a learner actually meets, including older forms that still appear in existing code. They are not a complete listing of the JDK, the Kotlin standard library, or the Android SDK. Each reference page says this.
 
 ## Android
 

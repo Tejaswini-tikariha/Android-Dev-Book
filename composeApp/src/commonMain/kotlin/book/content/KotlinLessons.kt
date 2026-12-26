@@ -700,6 +700,6 @@ val catalog by lazy { loadCatalog() }
 File("notes.txt").bufferedReader().use { it.readText() }
             """,
         )
-        note("Coverage", "Search the reader for a function name. If it is not in this catalog, the surrounding lesson still teaches the type it belongs to.")
+        note("Coverage", "This page is a short index. The Kotlin reference chapters that follow are a selected catalog of strings, collections, scope functions, coroutines, Flow, and Java interop. They are not a complete listing of the standard library.")
     },
 )

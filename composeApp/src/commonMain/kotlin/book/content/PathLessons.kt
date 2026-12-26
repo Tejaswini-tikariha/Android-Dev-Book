@@ -25,7 +25,7 @@ Beginner     syntax, types, control flow, first screens
 Intermediate objects, collections, null safety, Compose state
 Advanced     concurrency, Flow, testing, injection, architecture""")
         note("Older APIs stay in the book", "Android and Java code in the wild still uses Date, AsyncTask, findViewById, and startActivityForResult. Each of those appears with a definition so you can read existing projects, and with the newer replacement so you know what to write today.")
-        p("Read the path lessons when you want the map. Then start with A first Java program. Kotlin comes after Java on purpose: Kotlin runs on the same virtual machine, and many Android codebases still contain both languages.")
+        p("Read the path lessons when you want the map. Then start with A first Java program. Kotlin comes after Java on purpose: Kotlin runs on the same virtual machine, and many Android codebases still contain both languages. After each language chapter, a reference chapter groups the APIs a learner actually meets. Those pages say that they are a selected catalog, not every method in the library.")
     },
     lesson(
         id = "path-beginner",
