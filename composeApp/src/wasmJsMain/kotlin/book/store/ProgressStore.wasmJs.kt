@@ -1,5 +1,9 @@
 package book.store
 
+import book.model.Note
+import book.model.decodeNotes
+import book.model.encodeNotes
+
 actual class ProgressStore actual constructor() {
     actual fun loadCompleted(): Set<String> =
         read("completed").split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
@@ -22,6 +26,12 @@ actual class ProgressStore actual constructor() {
 
     actual fun saveLastLesson(id: String) {
         write("last", id)
+    }
+
+    actual fun loadNotes(): List<Note> = decodeNotes(read("notes"))
+
+    actual fun saveNotes(notes: List<Note>) {
+        write("notes", encodeNotes(notes))
     }
 
     private fun read(key: String): String = storageGet(key).orEmpty()

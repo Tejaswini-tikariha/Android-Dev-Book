@@ -16,6 +16,8 @@ val TheBook: Book = Book(
         Chapter("kotlin-reference", "Kotlin reference", Track.Kotlin, kotlinReferenceLessons()),
         Chapter("android", "Android", Track.Android, androidLessons()),
         Chapter("android-reference", "Android reference", Track.Android, androidReferenceLessons()),
+        Chapter("compose", "Jetpack Compose", Track.Compose, composeLessons()),
+        Chapter("multiplatform", "CMP/KMP", Track.Multiplatform, multiplatformLessons()),
         Chapter("di", "Dependency injection", Track.Di, practiceLessons().filter { it.track == Track.Di }),
         Chapter("architecture", "Architectures", Track.Architecture, practiceLessons().filter { it.track == Track.Architecture }),
     ),

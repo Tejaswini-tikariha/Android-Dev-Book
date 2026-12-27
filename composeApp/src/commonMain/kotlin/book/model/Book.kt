@@ -5,6 +5,8 @@ enum class Track(val label: String) {
     Java("Java"),
     Kotlin("Kotlin"),
     Android("Android"),
+    Compose("Jetpack Compose"),
+    Multiplatform("CMP/KMP"),
     Di("Dependency injection"),
     Architecture("Architectures"),
 }
