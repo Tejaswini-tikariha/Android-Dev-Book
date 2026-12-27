@@ -3,6 +3,7 @@ package book.model
 data class Note(
     val id: String,
     val text: String,
+    val lessonId: String? = null,
 )
 
 fun nextNoteId(notes: List<Note>): String {
@@ -11,9 +12,11 @@ fun nextNoteId(notes: List<Note>): String {
 }
 
 fun encodeNotes(notes: List<Note>): String = buildString {
-    append("v1\n")
+    append("v2\n")
     notes.forEach { note ->
         append(note.id)
+        append('\n')
+        append(note.lessonId ?: "-")
         append('\n')
         append(note.text.length)
         append('\n')
@@ -32,17 +35,47 @@ fun decodeNotes(raw: String): List<Note> {
         index = if (newline < 0) raw.length else newline + 1
         return line
     }
-    if (readLine() != "v1") return emptyList()
+    return when (readLine()) {
+        "v1" -> decodeNoteBodies(readLine = { readLine() }, read = { length ->
+            if (length < 0 || index + length > raw.length) null
+            else {
+                val text = raw.substring(index, index + length)
+                index += length
+                if (index < raw.length && raw[index] == '\n') index += 1
+                text
+            }
+        }, withLesson = false)
+        "v2" -> decodeNoteBodies(readLine = { readLine() }, read = { length ->
+            if (length < 0 || index + length > raw.length) null
+            else {
+                val text = raw.substring(index, index + length)
+                index += length
+                if (index < raw.length && raw[index] == '\n') index += 1
+                text
+            }
+        }, withLesson = true)
+        else -> emptyList()
+    }
+}
+
+private fun decodeNoteBodies(
+    readLine: () -> String?,
+    read: (Int) -> String?,
+    withLesson: Boolean,
+): List<Note> {
     val notes = mutableListOf<Note>()
-    while (index < raw.length) {
+    while (true) {
         val id = readLine() ?: break
         if (id.isBlank()) break
+        val lessonId = if (withLesson) {
+            val rawLesson = readLine() ?: break
+            rawLesson.takeIf { it.isNotBlank() && it != "-" }
+        } else {
+            null
+        }
         val length = readLine()?.toIntOrNull() ?: break
-        if (length < 0 || index + length > raw.length) break
-        val text = raw.substring(index, index + length)
-        index += length
-        if (index < raw.length && raw[index] == '\n') index += 1
-        notes += Note(id, text)
+        val text = read(length) ?: break
+        notes += Note(id, text, lessonId)
     }
     return notes
 }

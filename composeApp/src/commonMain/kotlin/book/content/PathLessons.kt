@@ -18,7 +18,7 @@ internal fun pathLessons(): List<Lesson> = listOf(
         p("A lesson opens with a short summary. The body explains the idea in ordinary sentences. When a construct or function matters, you will see a definition, a signature, and an example. The signature is the shape you type or call. The example is small enough to read in one glance.")
         bullets("Definition: what the construct is for, in one or two sentences.", "Signature: the declaration or call shape, including the important types.", "Example: a short program or snippet that uses it.", "Note: a warning, an older spelling, or a place the idea shows up later.")
         h("How to move through the reader")
-        p("The contents list on a wide window is the table of contents. On a narrow window, Menu opens the same list. Search looks through titles, summaries, and lesson text. Marking a lesson read is stored on this machine so you can continue later. The Light and Dark buttons change the page colors; the words stay the same.")
+        p("Home offers three next steps: continue the last lesson, browse topics, or start interview preparation. The contents list on a wide window is the table of contents. On a narrow window, Menu opens the same list. Search looks through lessons and interview questions. Marking a lesson read is stored on this machine so you can continue later. The Light and Dark buttons change the page colors; the words stay the same. Left and Right move between lessons. Interview preparation shows every question for a topic on one page. Open a question with its arrow to read the short answer, then the explanation and example.")
         code("text", """
 
 Beginner     syntax, types, control flow, first screens

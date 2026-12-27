@@ -19,7 +19,8 @@ fun App() {
     var dark by remember { mutableStateOf(store.loadDarkTheme()) }
     val resolvedDark = rememberPreferredDark(dark)
     var completed by remember { mutableStateOf(store.loadCompleted()) }
-    var lessonId by remember { mutableStateOf(store.loadLastLesson()) }
+    var lastLessonId by remember { mutableStateOf(store.loadLastLesson()) }
+    var lessonId by remember { mutableStateOf<String?>(null) }
     var notes by remember { mutableStateOf(store.loadNotes()) }
 
     fun persistNotes(next: List<Note>) {
@@ -31,12 +32,16 @@ fun App() {
         Reader(
             book = TheBook,
             lessonId = lessonId,
+            lastLessonId = lastLessonId,
             completed = completed,
             notes = notes,
             dark = resolvedDark,
             onOpenLesson = { id ->
                 lessonId = id
-                if (id != null) store.saveLastLesson(id)
+                if (id != null) {
+                    lastLessonId = id
+                    store.saveLastLesson(id)
+                }
             },
             onToggleComplete = { id ->
                 completed = if (id in completed) completed - id else completed + id
@@ -47,9 +52,9 @@ fun App() {
                 dark = next
                 store.saveDarkTheme(next)
             },
-            onAddNote = { text ->
+            onAddNote = { text, lessonId ->
                 val trimmed = text.trim()
-                if (trimmed.isNotEmpty()) persistNotes(notes + Note(nextNoteId(notes), trimmed))
+                if (trimmed.isNotEmpty()) persistNotes(notes + Note(nextNoteId(notes), trimmed, lessonId))
             },
             onUpdateNote = { id, text ->
                 val trimmed = text.trim()
